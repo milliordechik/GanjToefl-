@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мой TOEFL Тренажер</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #667eea;
+            text-align: center;
+        }
+        .timer {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #dc2626;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-size: 24px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(220,38,38,0.4);
+        }
+        .passage {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            line-height: 1.8;
+        }
+        .question {
+            background: #f0f4f8;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        .options label {
+            display: block;
+            padding: 10px;
+            margin: 5px 0;
+            background: white;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .options label:hover {
+            background: #e0e7ff;
+            transform: translateX(5px);
+        }
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            display: block;
+            margin: 30px auto;
+            transition: transform 0.3s;
+        }
+        button:hover {
+            transform: scale(1.05);
+            background: #764ba2;
+        }
+        .correct {
+            background: #dcfce7 !important;
+            border-left-color: #16a34a !important;
+        }
+        .wrong {
+            background: #fee2e2 !important;
+            border-left-color: #dc2626 !important;
+        }
+        #result {
+            text-align: center;
+            font-size: 24px;
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="timer" id="timer">20:00</div>
+    
+    <div class="container">
+        <h1>🎓 TOEFL Reading Practice</h1>
+        
+        <div class="passage">
+            <h2>The Development of Urban Planning</h2>
+            <p>The practice of urban planning has evolved significantly over the centuries. In ancient civilizations, cities were often designed with religious or defensive considerations in mind. <strong>However, the Industrial Revolution marked a turning point in how cities were conceptualized.</strong> As populations swelled in industrial centers, the need for systematic approaches to sanitation, transportation, and housing became urgent.</p>
+            
+            <p>In the late 19th century, reformers like Ebenezer Howard proposed the "garden city" concept, which sought to combine the benefits of urban and rural living. This approach influenced subsequent movements, including the City Beautiful movement in the United States.</p>
+        </div>
+
+        <h3>Questions:</h3>
+        
+        <div class="question" data-answer="B">
+            <p><strong>1.</strong> According to paragraph 1, what was a significant consequence of the Industrial Revolution for cities?</p>
+            <div class="options">
+                <label><input type="radio" name="q1" value="A"> A. Cities became more focused on religious considerations</label>
+                <label><input type="radio" name="q1" value="B"> B. The need for organized systems to manage growing populations emerged</label>
+                <label><input type="radio" name="q1" value="C"> C. Defensive structures were removed from city designs</label>
+                <label><input type="radio" name="q1" value="D"> D. Urban populations began to decline rapidly</label>
+            </div>
+        </div>
+
+        <div class="question" data-answer="C">
+            <p><strong>2.</strong> The word <em>swelled</em> in the passage is closest in meaning to:</p>
+            <div class="options">
+                <label><input type="radio" name="q2" value="A"> A. decreased</label>
+                <label><input type="radio" name="q2" value="B"> B. stabilized</label>
+                <label><input type="radio" name="q2" value="C"> C. increased rapidly</label>
+                <label><input type="radio" name="q2" value="D"> D. migrated</label>
+            </div>
+        </div>
+
+        <div class="question" data-answer="A">
+            <p><strong>3.</strong> Why does the author mention the "garden city" concept?</p>
+            <div class="options">
+                <label><input type="radio" name="q3" value="A"> A. To provide an example of a response to industrial urbanization problems</label>
+                <label><input type="radio" name="q3" value="B"> B. To criticize the aesthetic focus of 19th-century planners</label>
+                <label><input type="radio" name="q3" value="C"> C. To demonstrate the superiority of rural over urban living</label>
+                <label><input type="radio" name="q3" value="D"> D. To explain why modern cities have so much green space</label>
+            </div>
+        </div>
+
+        <button onclick="checkTest()">✅ Проверить ответы</button>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        // Таймер обратного отсчёта
+        let timeLeft = 1200; // 20 минут в секундах
+        
+        function updateTimer() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            document.getElementById('timer').textContent = 
+                minutes.toString().padStart(2, '0') + ':' + 
+                seconds.toString().padStart(2, '0');
+            
+            if (timeLeft > 0) {
+                timeLeft--;
+                setTimeout(updateTimer, 1000);
+            } else {
+                alert('Время вышло!');
+                checkTest();
+            }
+        }
+        
+        // Запускаем таймер при загрузке
+        updateTimer();
+
+        // Проверка ответов
+        function checkTest() {
+            let correct = 0;
+            let total = 0;
+            
+            document.querySelectorAll('.question').forEach(q => {
+                total++;
+                const rightAnswer = q.getAttribute('data-answer');
+                const selected = q.querySelector('input:checked');
+                
+                q.classList.remove('correct', 'wrong');
+                
+                if (selected) {
+                    if (selected.value === rightAnswer) {
+                        q.classList.add('correct');
+                        correct++;
+                    } else {
+                        q.classList.add('wrong');
+                    }
+                } else {
+                    q.classList.add('wrong');
+                }
+            });
+            
+            const resultDiv = document.getElementById('result');
+            const percentage = Math.round((correct / total) * 100);
+            
+            let message = '';
+            let color = '';
+            
+            if (percentage === 100) {
+                message = '🏆 Отлично! Все ответы правильные!';
+                color = '#16a34a';
+            } else if (percentage >= 66) {
+                message = '👍 Хорошо! ' + correct + ' из ' + total + ' правильно';
+                color = '#ca8a04';
+            } else {
+                message = '📚 Учимся дальше! ' + correct + ' из ' + total + ' правильно';
+                color = '#dc2626';
+            }
+            
+            resultDiv.innerHTML = '<div style="background: ' + color + '; color: white; padding: 20px; border-radius: 10px;">' + message + '</div>';
+            
+            // Прокрутка к результатам
+            resultDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
